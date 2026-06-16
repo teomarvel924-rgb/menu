@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSV College Cafeteria - Premium 4-Page Digital Menu</title>
+    <style>
+        /* Import Premium Professional Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Premium dark texture background mirroring the uploaded image asset */
+            background: url('https://images.unsplash.com/photo-1508898578281-774ac4893c0c?q=80&w=1000&auto=format&fit=crop') repeat;
+            background-size: cover;
+            color: #f0f0f0;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        /* Gold Color Hierarchy Styles */
+        .gold-text {
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
+            letter-spacing: 1px;
+        }
+
+        .gold-border {
+            border: 2px solid #d4af37;
+        }
+
+        /* Sticky Navigation Bar & Header */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            background: rgba(10, 10, 10, 0.9);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+        }
+
+        .nav-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 6px 16px;
+            border: 1px solid #d4af37;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .nav-links a:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 10px #d4af37;
+        }
+
+        /* Smooth Scrolling Marquee Banner */
+        .marquee-banner {
+            background: rgba(212, 175, 55, 0.12);
+            border-top: 1px solid #d4af37;
+            border-bottom: 1px solid #d4af37;
+            padding: 10px 0;
+            margin-bottom: 35px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Booklet Layout Page Architecture */
+        .menu-page {
+            background: rgba(15, 15, 15, 0.95);
+            border: 3px double #d4af37;
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 45px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed rgba(212, 175, 55, 0.4);
+            padding-bottom: 12px;
+        }
+
+        /* Flexible Rows & Grid System for Cards */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+        }
+
+        @media (max-width: 500px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-section {
+            background: rgba(255,255,255,0.01);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 5px;
+            text-align: center;
+        }
+
+        /* Highly Legible Menu Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 12px 6px;
+            vertical-align: middle;
+        }
+
+        .item-meta {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Fixed High-Quality Online Image Thumbs */
+        .food-img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #d4af37;
+            margin-right: 15px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .item-price {
+            text-align: right;
+            font-weight: 700;
+            color: #d4af37;
+            font-size: 1.15rem;
+            white-space: nowrap;
+        }
+
+        /* Visual Tags & Combo Cards */
+        .tag-special {
+            background: #d4af37;
+            color: #000;
+            padding: 1px 5px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 3px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .combo-card {
+            background: linear-gradient(135deg, #161616 0%, #0d0d0d 100%);
+            border: 2px solid #d4af37;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+
+        .combo-card::after {
+            content: "POPULAR";
+            position: absolute;
+            top: 12px;
+            right: -25px;
+            background: #d4af37;
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 3px 25px;
+            transform: rotate(45deg);
+        }
+
+        /* Order Form Styling Context */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(20, 20, 20, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .form-row {
+            margin-bottom: 18px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 6px;
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%;
+            padding: 11px;
+            background: #1a1a1a;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #fff;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-submit {
+            background: #d4af37;
+            color: #000;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background: #ffffff;
+            box-shadow: 0 0 20px #d4af37;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #777;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Block -->
+    <header class="gold-border">
+        <h1 class="gold-text">SSV COLLEGE CAFETERIA</h1>
+        <p style="letter-spacing: 3px; color: #b3b3b3; font-size: 0.9rem;">DIGITAL STEWARDSHIP MODULE</p>
+        
+        <!-- Hyperlink Booklet Navigation Navigation -->
+        <nav class="nav-links">
+            <a href="#page1">Page 1: Appetizers &amp; Soups</a>
+            <a href="#page2">Page 2: Main Courses</a>
+            <a href="#page3">Page 3: Beverages &amp; Shakes</a>
+            <a href="#page4">Page 4: Pre-Order Terminal</a>
+        </nav>
+    </header>
+
+    <!-- Daily Moving Marquee Announcement -->
+    <div class="marquee-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            <span style="color: #fff;">📢 TODAY'S SPECIAL CAMPAIGN:</span> 
+            <span class="gold-text">Crispy Chicken Steak with Mashed Potato Veg Combo @ just ₹240!</span> 
+            &nbsp;&nbsp;&nbsp;&nbsp;🌟 <span style="color:#fff;">Flash Special:</span> Double Cheese Cordon Bleu Burger moving fast today!
+            &nbsp;&nbsp;&nbsp;&nbsp;🕒 Place orders 20 minutes before lecture dismissal to evade peak cafeteria queues.
+        </marquee>
+    </div>
+
+    <!-- ================= PAGE 1 ================= -->
+    <div id="page1" class="menu-page">
+        <h2 class="page-title gold-text">PAGE 1: APPETIZERS, SOUPS &amp; VEGETABLES</h2>
+        
+        <div class="menu-grid">
+            <!-- Section: Appetizers -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Appetizers</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <!-- Updated Image specifically targeting delicious Crispy Broccoli florets -->
+                                <img src="https://images.unsplash.com/photo-1624462966581-bc6d768cbce5?w=120&auto=format&fit=crop" class="food-img" alt="Brokoli Crispy">
+                                <div>
+                                    <span class="item-name">Brokoli Crispy</span>
+                                    <span class="item-desc">Crunchy battered deep-fried broccoli florets</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹95</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=120&auto=format&fit=crop" class="food-img" alt="Chicken Strips">
+                                <div>
+                                    <span class="item-name">Chicken Strips Premium <span class="tag-special">HOT</span></span>
+                                    <span class="item-desc">Tender breaded inner chicken fillets with dynamic spices</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹140</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1531749668029-2db88e4b76ce?w=120&auto=format&fit=crop" class="food-img" alt="French Fries">
+                                <div>
+                                    <span class="item-name">French Fries Basket</span>
+                                    <span class="item-desc">Golden crisp Idaho potato sticks lightly salted</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹80</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section: Soups & Vegetables -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Soups &amp; Vegetables</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1547592165-e1d17fed6005?w=120&auto=format&fit=crop" class="food-img" alt="Chicken Cream Soup">
+                                <div>
+                                    <span class="item-name">Chicken Cream Soup</span>
+                                    <span class="item-desc">Rich velvety broth with shredded chicken and cream herbs</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹110</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1607532941433-304659e8198a?w=120&auto=format&fit=crop" class="food-img" alt="Ca Brokoli Jamur">
+                                <div>
+                                    <span class="item-name">Ca Brokoli Jamur</span>
+                                    <span class="item-desc">Stir-fried healthy broccoli and fresh button mushrooms</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹125</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=120&auto=format&fit=crop" class="food-img" alt="Capcay">
+                                <div>
+                                    <span class="item-name">Capcay Oriental Veg</span>
+                                    <span class="item-desc">Medley of stir-fried Chinese style assorted vegetables</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹115</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Combo Deal 1 -->
+        <div class="combo-card">
+            <h4 class="gold-text" style="font-size: 1.2rem;">✨ QUICK BREAK VEG COMBO</h4>
+            <p style="font-size: 0.85rem; color: #ccc; margin: 4px 0 10px 0;">Brokoli Crispy + French Fries Basket + Choice of Mineral Water or Hot Tea</p>
+            <span class="gold-text" style="font-weight: bold; font-size: 1.3rem;">Combo Price: ₹165</span>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 2 ================= -->
+    <div id="page2" class="menu-page">
+        <h2 class="page-title gold-text">PAGE 2: MAIN COURSES, RICE BOWLS &amp; STEAKS</h2>
+        
+        <div class="menu-grid">
+            <!-- Section: Main Course & Rice Bowl -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Rice Bowls &amp; Rice Dishes</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=120&auto=format&fit=crop" class="food-img" alt="Bakmi Goreng">
+                                <div>
+                                    <span class="item-name">Bakmi Goreng Oriental</span>
+                                    <span class="item-desc">Wok-tossed stir-fried noodles with farm eggs and vegetables</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹130</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=120&auto=format&fit=crop" class="food-img" alt="RB Ayam Asam Manis">
+                                <div>
+                                    <span class="item-name">RB Ayam Asam Manis <span class="tag-special">FAVORITE</span></span>
+                                    <span class="item-desc">Rice Bowl topped with premium crisp sweet &amp; sour chicken</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹145</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=120&auto=format&fit=crop" class="food-img" alt="Nasi Goreng Ayam">
+                                <div>
+                                    <span class="item-name">Nasi Goreng Ayam</span>
+                                    <span class="item-desc">Indonesian-inspired premium chicken fried rice with egg</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹135</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section: Steak & Hot Plate -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Steaks &amp; Hot Plates</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=120&auto=format&fit=crop" class="food-img" alt="Beef Cordon Bleu">
+                                <div>
+                                    <span class="item-name">Beef Cordon Bleu Platter</span>
+                                    <span class="item-desc">Rolled beef steak filled with cheese, breaded and pan-fried</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹260</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1632778149955-e80f8ceca3e8?w=120&auto=format&fit=crop" class="food-img" alt="Crispy Chicken Steak">
+                                <div>
+                                    <span class="item-name">Crispy Chicken Steak</span>
+                                    <span class="item-desc">Deep-fried crisp chicken breast slab in sizzling mushroom gravy</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹185</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1580959375944-abd7e990f983?w=120&auto=format&fit=crop" class="food-img" alt="Sirloin Steak">
+                                <div>
+                                    <span class="item-name">Premium Sirloin Steak</span>
+                                    <span class="item-desc">Tender, juicy prime cut sirloin grilled to perfection</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹295</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Combo Deal 2 -->
+        <div class="combo-card">
+            <h4 class="gold-text" style="font-size: 1.2rem;">🍱 SSV SIGNATURE RICE BOWL COMBO</h4>
+            <p style="font-size: 0.85rem; color: #ccc; margin: 4px 0 10px 0;">RB Ayam Asam Manis + Cream Asparagus Soup + Cold Lemon Tea</p>
+            <span class="gold-text" style="font-weight: bold; font-size: 1.3rem;">Combo Price: ₹215</span>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 3 ================= -->
+    <div id="page3" class="menu-page">
+        <h2 class="page-title gold-text">PAGE 3: COFFEE, MILKSHAKES, FRESH JUICES &amp; SQUASH</h2>
+        
+        <div class="menu-grid">
+            <!-- Section: Chocolate & Coffee -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Chocolate &amp; Coffee</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=120&auto=format&fit=crop" class="food-img" alt="Caffe Latte">
+                                <div>
+                                    <span class="item-name">Caffe Latte (Hot/Cold)</span>
+                                    <span class="item-desc">Smooth espresso base combined with silky steamed milk foam</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹110</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=120&auto=format&fit=crop" class="food-img" alt="Cappucino Caramel">
+                                <div>
+                                    <span class="item-name">Cappucino Caramel</span>
+                                    <span class="item-desc">Classic espresso brew accented with premium sweet caramel drizzle</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹130</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section: Milkshakes -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Gourmet Milkshakes</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&auto=format&fit=crop" class="food-img" alt="Chocoberry Milkshake">
+                                <div>
+                                    <span class="item-name">Chocoberry Milkshake</span>
+                                    <span class="item-desc">Decadent premium cocoa base whipped with wild strawberries</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹145</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=120&auto=format&fit=crop" class="food-img" alt="Cookies Milkshake">
+                                <div>
+                                    <span class="item-name">Cookies Milkshake <span class="tag-special">TOP</span></span>
+                                    <span class="item-desc">Creamy vanilla milkshake blended with crunchy Oreo cookies</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹140</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section: Fresh Juice -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Fresh Fruit Juices</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=120&auto=format&fit=crop" class="food-img" alt="Avocado Float">
+                                <div>
+                                    <span class="item-name">Avocado Float Juice</span>
+                                    <span class="item-desc">Creamy fresh avocado juice topped with premium vanilla ice cream scoop</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹135</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=120&auto=format&fit=crop" class="food-img" alt="Mango Juice">
+                                <div>
+                                    <span class="item-name">Fresh Mango Juice</span>
+                                    <span class="item-desc">Pure seasonal sweet mango pulp freshly blended with ice crushed</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹110</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section: Squash & Mocktails -->
+            <div class="menu-section">
+                <h3 class="section-title gold-text">Squash &amp; Refreshers</h3>
+                <table>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=120&auto=format&fit=crop" class="food-img" alt="Blue Ocean">
+                                <div>
+                                    <span class="item-name">Blue Ocean Refresher</span>
+                                    <span class="item-desc">Electric blue curacao syrup laced with sprite and sparkling lemon soda</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹120</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="item-meta">
+                                <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=120&auto=format&fit=crop" class="food-img" alt="Greenlight Squash">
+                                <div>
+                                    <span class="item-name">Greenlight Squash</span>
+                                    <span class="item-desc">Tangy kiwi fruit extract mixed with mint and fizz water base</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="item-price">₹115</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= PAGE 4 ================= -->
+    <div id="page4" class="menu-page">
+        <h2 class="page-title gold-text">PAGE 4: CAFETERIA PRE-ORDER FORWARDING STATION</h2>
+        
+        <div class="form-container">
+            <form action="#" method="POST" onsubmit="alert('Pre-order processed successfully! Please collect your fresh meal at the designated SSV counter within 15 minutes.'); return false;">
+                
+                <div class="form-row">
+                    <label for="fullName">Student / Faculty Member Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="collegeId">University Roll Number / Employee ID</label>
+                    <input type="text" id="collegeId" placeholder="e.g., SSV-2026-CSE-091" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="itemSelect">Primary Menu Selection</label>
+                    <select id="itemSelect" required>
+                        <option value="" disabled selected>-- Select an item to order --</option>
+                        <optgroup label="Combos">
+                            <option value="veg_combo">Quick Break Veg Combo (₹165)</option>
+                            <option value="signature_combo">SSV Signature Rice Bowl Combo (₹215)</option>
+                        </optgroup>
+                        <optgroup label="Main Course">
+                            <option value="cordon_bleu">Beef Cordon Bleu Platter (₹260)</option>
+                            <option value="chicken_steak">Crispy Chicken Steak (₹185)</option>
+                            <option value="rice_bowl">RB Ayam Asam Manis (₹145)</option>
+                        </optgroup>
+                        <optgroup label="Beverages">
+                            <option value="chocoberry">Chocoberry Milkshake (₹145)</option>
+                            <option value="blue_ocean">Blue Ocean Refresher (₹120)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="pickup">Estimated Recess Interval for Pickup</label>
+                    <select id="pickup" required>
+                        <option value="morning">Morning Short Break (10:45 AM)</option>
+                        <option value="lunch">Standard Lunch Intermission (01:15 PM)</option>
+                        <option value="evening">Post-Lecture Evening Hour (04:00 PM)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="instructions">Culinary Preparation Adjustments (Optional)</label>
+                    <textarea id="instructions" rows="3" placeholder="Specify any food preferences (e.g., extra spicy, no dairy, sugar-free cold coffee, extra ice etc.)..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">⚡ Transmit Pre-Order to Kitchen</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer>
+        <p>© 2026 SSV Institutional Cafeteria Network. All prices are denominated in Indian Rupees (₹).</p>
+        <p style="margin-top: 5px; color: #d4af37;">Interactive Digital Booklet Menu Asset — Fully Scalable for Campus Display Monitors.</p>
+    </footer>
+
+</body>
+</html>
